@@ -12,7 +12,7 @@ Standen worden live bijgewerkt (abonnementen), dus wijzigingen via Canvas of wan
 - Vrijwilligers zien de pagina's **Kerkzaal** en **Torenzaal**.
 - Via het slotje (pincode, standaard `1234`) worden de beheerpagina's en de instellingen zichtbaar. Wijzig de pincode meteen.
 - Bij wegleggen van de app vergrendelt hij automatisch weer.
-- Faders kunnen alleen binnen een veilig bereik bewegen (standaard −60 tot +6 dB, en nooit buiten wat de Tesira toestaat).
+- Faders kunnen alleen binnen een veilig bereik bewegen (standaard −100 tot +12 dB, en nooit buiten wat de Tesira toestaat; per fader aan te passen met `min`/`max`).
 
 ### Tesira voorbereiden
 - **Telnet:** staat bij nieuwere firmware soms uit. Aanzetten in Tesira-software → *Device Maintenance*.
@@ -27,7 +27,7 @@ Alles staat in [`app/src/main/assets/layout.json`](app/src/main/assets/layout.js
   "title": "Kerkzaal",
   "advanced": false,
   "presets": [ { "label": "Normale dienst", "preset": 1001, "confirm": false } ],
-  "faders":  [ { "label": "Kansel", "tag": "Level1", "ch": 1, "min": -60, "max": 6,
+  "faders":  [ { "label": "Kansel", "tag": "Level1", "ch": 1, "min": -100, "max": 12,
                  "fader": true, "mute": true, "muteTag": "Mute1", "muteCh": 1 } ]
 }
 ```

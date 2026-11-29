@@ -46,8 +46,8 @@ data class FaderDef(
     val tag: String,
     val ch: Int = 1,
     /** Veilig bereik in dB; wordt verder beperkt tot wat de Tesira toestaat. */
-    val min: Float = -60f,
-    val max: Float = 6f,
+    val min: Float = -100f,
+    val max: Float = 12f,
     /** false = alleen een mute-knop, geen schuif. */
     val fader: Boolean = true,
     val mute: Boolean = true,
