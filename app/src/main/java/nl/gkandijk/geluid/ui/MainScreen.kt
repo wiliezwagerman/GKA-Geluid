@@ -334,13 +334,14 @@ private fun FaderStrip(
             ) {
                 if (def.fader) {
                     VerticalSlider(
-                        value = shown,
+                        value = FaderTaper.toPos(shown),
                         onValueChange = {
-                            dragging = it
-                            onLevel(it)
+                            val db = FaderTaper.toDb(it).coerceIn(range.start, range.endInclusive)
+                            dragging = db
+                            onLevel(db)
                         },
                         onValueChangeFinished = { dragging = null },
-                        valueRange = range,
+                        valueRange = FaderTaper.toPos(range.start)..FaderTaper.toPos(range.endInclusive),
                         enabled = enabled && level != null,
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
