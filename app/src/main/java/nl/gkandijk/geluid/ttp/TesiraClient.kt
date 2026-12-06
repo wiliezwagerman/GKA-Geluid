@@ -74,6 +74,11 @@ class TesiraClient(private val scope: CoroutineScope) {
 
     private val meterKeys = ConcurrentHashMap.newKeySet<String>()
 
+    /** Level/Mute-blokken met gekoppelde (ganged) kanalen: die gebruiken in TTP index 0. */
+    private val gangedTags = ConcurrentHashMap.newKeySet<String>()
+
+    private fun index(tag: String, ch: Int): Int = if (tag in gangedTags) 0 else ch
+
     private var job: Job? = null
 
     @Volatile
@@ -147,7 +152,8 @@ class TesiraClient(private val scope: CoroutineScope) {
                             for (key in pendingLevels.keys.toList()) {
                                 val v = pendingLevels.remove(key) ?: continue
                                 val parts = key.split('|')
-                                box.trySend(Cmd("${parts[0]} set level ${parts[2]} ${fmt(v)}", null))
+                                val ch = parts[2].toInt()
+                                box.trySend(Cmd("${parts[0]} set level ${index(parts[0], ch)} ${fmt(v)}", null))
                             }
                             delay(60)
                         }
@@ -181,6 +187,11 @@ class TesiraClient(private val scope: CoroutineScope) {
     private suspend fun subscribeAll(box: Channel<Cmd>, subs: List<Sub>) {
         tokens.clear()
         meterKeys.clear()
+        gangedTags.clear()
+        for (tag in subs.filter { !it.isMeter }.map { it.tag }.distinct()) {
+            val g = TtpParser.toBool(TtpParser.value(request(box, "$tag get ganged") ?: ""))
+            if (g == true) gangedTags.add(tag)
+        }
         subs.forEachIndexed { i, sub ->
             val token = "s$i"
             tokens[token] = sub.key
@@ -188,11 +199,12 @@ class TesiraClient(private val scope: CoroutineScope) {
                 meterKeys.add(sub.key)
                 request(box, "${sub.tag} subscribe level ${sub.ch} $token 150")
             } else {
-                request(box, "${sub.tag} subscribe ${sub.attr} ${sub.ch} $token 100")
+                request(box, "${sub.tag} subscribe ${sub.attr} ${index(sub.tag, sub.ch)} $token 100")
             }
             if (sub.attr == "level") {
-                val min = TtpParser.toFloat(TtpParser.value(request(box, "${sub.tag} get minLevel ${sub.ch}") ?: ""))
-                val max = TtpParser.toFloat(TtpParser.value(request(box, "${sub.tag} get maxLevel ${sub.ch}") ?: ""))
+                val idx = index(sub.tag, sub.ch)
+                val min = TtpParser.toFloat(TtpParser.value(request(box, "${sub.tag} get minLevel $idx") ?: ""))
+                val max = TtpParser.toFloat(TtpParser.value(request(box, "${sub.tag} get maxLevel $idx") ?: ""))
                 if (min != null && max != null && max > min) {
                     _ranges.update { it + (sub.key to (min to max)) }
                 }
@@ -233,6 +245,8 @@ class TesiraClient(private val scope: CoroutineScope) {
     fun setLevel(tag: String, ch: Int, value: Float) {
         val key = Sub.key(tag, "level", ch)
         _values.update { it + (key to fmt(value)) }
+        // Bij een ganged blok volstaat één commando (index 0); extra kanalen overslaan.
+        if (tag in gangedTags && ch != 1) return
         pendingLevels[key] = value
         levelSignal.trySend(Unit)
     }
@@ -240,7 +254,8 @@ class TesiraClient(private val scope: CoroutineScope) {
     fun setMute(tag: String, ch: Int, muted: Boolean) {
         val key = Sub.key(tag, "mute", ch)
         _values.update { it + (key to muted.toString()) }
-        outbox?.trySend(Cmd("$tag set mute $ch $muted", null))
+        if (tag in gangedTags && ch != 1) return
+        outbox?.trySend(Cmd("$tag set mute ${index(tag, ch)} $muted", null))
     }
 
     suspend fun recallPreset(id: Int): Boolean =
