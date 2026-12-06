@@ -55,11 +55,19 @@ data class FaderDef(
     val muteTag: String? = null,
     val muteCh: Int? = null,
     /** AudioMeter-blok met één of twee kanalen (stereo), bijv. "AudioMeter1" met [8, 9]. */
+    /** Meerdere kanalen tegelijk bedienen, bijv. [1, 2] voor een stereo Level-blok. */
+    val chs: List<Int>? = null,
     val meterTag: String? = null,
     val meterCh: List<Int> = emptyList(),
 ) {
     val muteTagOrDefault: String get() = muteTag ?: tag
     val muteChOrDefault: Int get() = muteCh ?: ch
+
+    /** Alle kanalen die deze fader bedient (stereo: beide). Weergave volgt [ch]. */
+    val levelChannels: List<Int> get() = chs ?: listOf(ch)
+
+    /** Kanalen voor de mute: bij een eigen mute-blok alleen [muteCh], anders dezelfde als de fader. */
+    val muteChannels: List<Int> get() = if (muteTag != null || muteCh != null) listOf(muteChOrDefault) else levelChannels
 }
 
 object LayoutLoader {

@@ -33,6 +33,7 @@ Alles staat in [`app/src/main/assets/layout.json`](app/src/main/assets/layout.js
 ```
 
 - `tag` = instance tag uit het Tesira-ontwerp, `ch` = kanaalnummer (vanaf 1).
+- `chs` = meerdere kanalen tegelijk, bijv. `"chs": [1, 2]` voor een stereo Level-blok (L en R bewegen samen).
 - `muteTag`/`muteCh` alleen als de mute in een ander blok zit.
 - `advanced: true` = alleen zichtbaar na ontgrendelen.
 - `meterTag`/`meterCh` = AudioMeter-blok en kanaal (of twee kanalen voor stereo), bijv. `"meterTag": "AudioMeter1", "meterCh": [8, 9]`.

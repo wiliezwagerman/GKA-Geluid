@@ -124,8 +124,8 @@ fun MainScreen(vm: MainViewModel) {
                     meterRange = vm.layout.meterRange,
                     enabled = state == ConnState.CONNECTED,
                     onPreset = { p -> if (p.confirm) confirmPreset = p else vm.recallPreset(p) },
-                    onLevel = { f, v -> vm.client.setLevel(f.tag, f.ch, v) },
-                    onMute = { f, m -> vm.client.setMute(f.muteTagOrDefault, f.muteChOrDefault, m) },
+                    onLevel = { f, v -> f.levelChannels.forEach { vm.client.setLevel(f.tag, it, v) } },
+                    onMute = { f, m -> f.muteChannels.forEach { vm.client.setMute(f.muteTagOrDefault, it, m) } },
                 )
             }
         }
