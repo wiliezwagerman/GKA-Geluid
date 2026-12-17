@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same shapes in one colour, for themed icons (Android 13 and later). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,38 h4 l3,-6 l4,12 l4,-16 l4,20 l4,-22 l4,20 l4,-16 l4,12 l3,-6 h4" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40,54 h0 a1,1 0 0,1 1,1 v28 a1,1 0 0,1 -1,1 h-0 a1,1 0 0,1 -1,-1 v-28 a1,1 0 0,1 1,-1z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,54 h0 a1,1 0 0,1 1,1 v28 a1,1 0 0,1 -1,1 h-0 a1,1 0 0,1 -1,-1 v-28 a1,1 0 0,1 1,-1z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M68,54 h0 a1,1 0 0,1 1,1 v28 a1,1 0 0,1 -1,1 h-0 a1,1 0 0,1 -1,-1 v-28 a1,1 0 0,1 1,-1z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M35,70 h10 a2,2 0 0,1 2,2 v3 a2,2 0 0,1 -2,2 h-10 a2,2 0 0,1 -2,-2 v-3 a2,2 0 0,1 2,-2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M49,58 h10 a2,2 0 0,1 2,2 v3 a2,2 0 0,1 -2,2 h-10 a2,2 0 0,1 -2,-2 v-3 a2,2 0 0,1 2,-2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M63,65 h10 a2,2 0 0,1 2,2 v3 a2,2 0 0,1 -2,2 h-10 a2,2 0 0,1 -2,-2 v-3 a2,2 0 0,1 2,-2z" />
+</vector>

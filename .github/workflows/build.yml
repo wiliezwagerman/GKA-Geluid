@@ -53,7 +53,8 @@ jobs:
           path: GKA-Geluid-*.apk
 
       - name: Release publiceren (voor Obtainium)
-        if: steps.keystore.outputs.signed == 'true'
+        # Only main: a build started by hand on another branch is a test, not a version for the phones.
+        if: steps.keystore.outputs.signed == 'true' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
