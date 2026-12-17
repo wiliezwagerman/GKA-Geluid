@@ -3,6 +3,9 @@ name: Build APK
 on:
   push:
     branches: [main]
+  # A pull request to main is built and tested too, without a release.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
