@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon: a sound wave above three faders, in the colours of the other GKA apps. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M20,40 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="40"
+                android:gradientRadius="34"
+                android:startColor="#73E6B95C"
+                android:endColor="#00E6B95C" />
+        </aapt:attr>
+    </path>
+    <path
+        android:strokeColor="#FFF3CF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,38 h4 l3,-6 l4,12 l4,-16 l4,20 l4,-22 l4,20 l4,-16 l4,12 l3,-6 h4" />
+    <path
+        android:fillColor="#2A0509"
+        android:pathData="M40,54 h0 a1.5,1.5 0 0,1 1.5,1.5 v27 a1.5,1.5 0 0,1 -1.5,1.5 h-0 a1.5,1.5 0 0,1 -1.5,-1.5 v-27 a1.5,1.5 0 0,1 1.5,-1.5z" />
+    <path
+        android:fillColor="#2A0509"
+        android:pathData="M54,54 h0 a1.5,1.5 0 0,1 1.5,1.5 v27 a1.5,1.5 0 0,1 -1.5,1.5 h-0 a1.5,1.5 0 0,1 -1.5,-1.5 v-27 a1.5,1.5 0 0,1 1.5,-1.5z" />
+    <path
+        android:fillColor="#2A0509"
+        android:pathData="M68,54 h0 a1.5,1.5 0 0,1 1.5,1.5 v27 a1.5,1.5 0 0,1 -1.5,1.5 h-0 a1.5,1.5 0 0,1 -1.5,-1.5 v-27 a1.5,1.5 0 0,1 1.5,-1.5z" />
+    <path
+        android:fillColor="#E6B95C"
+        android:pathData="M35,70 h10 a2,2 0 0,1 2,2 v3 a2,2 0 0,1 -2,2 h-10 a2,2 0 0,1 -2,-2 v-3 a2,2 0 0,1 2,-2z" />
+    <path
+        android:fillColor="#E6B95C"
+        android:pathData="M49,58 h10 a2,2 0 0,1 2,2 v3 a2,2 0 0,1 -2,2 h-10 a2,2 0 0,1 -2,-2 v-3 a2,2 0 0,1 2,-2z" />
+    <path
+        android:fillColor="#E6B95C"
+        android:pathData="M63,65 h10 a2,2 0 0,1 2,2 v3 a2,2 0 0,1 -2,2 h-10 a2,2 0 0,1 -2,-2 v-3 a2,2 0 0,1 2,-2z" />
+    <path
+        android:fillColor="#8A5A12"
+        android:pathData="M33,73 h14 v1.2 h-14z" />
+    <path
+        android:fillColor="#8A5A12"
+        android:pathData="M47,61 h14 v1.2 h-14z" />
+    <path
+        android:fillColor="#8A5A12"
+        android:pathData="M61,68 h14 v1.2 h-14z" />
+</vector>
